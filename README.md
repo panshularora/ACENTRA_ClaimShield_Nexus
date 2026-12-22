@@ -6,13 +6,13 @@ This repository contains the backend, auth, product docs, and the SIU frontend (
 
 ## Live demo
 
-Hosted SIU desk (app + API on one origin): [https://claimshield-nexus-api.onrender.com](https://claimshield-nexus-api.onrender.com)
+Hosted SIU desk: [https://claimshield-nexus.vercel.app](https://claimshield-nexus.vercel.app)
 
-- Login: [https://claimshield-nexus-api.onrender.com/login](https://claimshield-nexus-api.onrender.com/login)
+- Login: [https://claimshield-nexus.vercel.app/login](https://claimshield-nexus.vercel.app/login)
 - Manager: `manager@demo.claimshield` / `demo-manager`
 - Investigator: `investigator@demo.claimshield` / `demo-investigator`
 
-Free Render can sleep; the first request after idle may take about 30 seconds. CDN copy of the UI: [https://claimshield-nexus-qwsc.onrender.com](https://claimshield-nexus-qwsc.onrender.com).
+The API runs separately at [https://claimshield-nexus-api.vercel.app](https://claimshield-nexus-api.vercel.app/readyz). After an idle period the first request can take about 15 seconds.
 
 ## Docs
 

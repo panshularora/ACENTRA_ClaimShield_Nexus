@@ -4,9 +4,9 @@ Acentra Health code-a-thon, Problem 3. Product: post-adjudication SIU workbench 
 
 Live demo:
 
-- Desk (app + API): https://claimshield-nexus-api.onrender.com
-- Login: https://claimshield-nexus-api.onrender.com/login
-- CDN UI copy: https://claimshield-nexus-qwsc.onrender.com
+- Desk: https://claimshield-nexus.vercel.app
+- Login: https://claimshield-nexus.vercel.app/login
+- API: https://claimshield-nexus-api.vercel.app
 - Repo: https://github.com/panshularora/ACENTRA_ClaimShield_Nexus
 
 Demo logins (demo mode only):

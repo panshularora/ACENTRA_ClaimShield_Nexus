@@ -63,7 +63,7 @@ function captureCsrf(payload: unknown): void {
   if (typeof body.user?.csrf_token === "string") rememberCsrf(body.user.csrf_token);
 }
 
-const PROD_API = "https://claimshield-nexus-api.onrender.com";
+const PROD_API = "https://claimshield-nexus-api.vercel.app";
 
 /** Local Vite uses the /api proxy. Production talks to the public FastAPI origin. */
 function apiUrl(path: string): string {
