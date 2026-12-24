@@ -1,6 +1,6 @@
 # ClaimShield Nexus: complete plan (all documents combined)
 
-_Generated from 00–10 and docs/adr on 8 Oct 2026. Edit the source files, not this one._
+_Combined on 8 Oct 2026 from separate planning files that are not in this repository. Links between them go to the matching section below._
 
 
 ---
@@ -19,17 +19,17 @@ ClaimShield Nexus turns thousands of unexplained claim alerts into a short, rank
 
 | # | File | What's in it |
 |---|---|---|
-| 01 | [Problem, users, journey](01_problem_users_journey.md) | Users and pains, one-sentence problem, Acentra fit (public facts vs our assumptions), end-to-end journey including the uncertain path, a day of use |
-| 02 | [Idea, features, improvements](02_idea_features_improvements.md) | Core idea, masterclass loop mapped to features, MVP/stretch/future features, 18 extra features, a typical-vs-ours table |
-| 03 | [Tech stack](03_tech_stack.md) | Pinned versions (checked 8 Oct 2026) with a "why this, not X" for each choice |
-| 04 | [Models and research](04_models_and_research.md) | Method per detector, hazard model, queue maths, grounded briefs, evaluation; verified citations |
-| 05 | [Data](05_data.md) | ER diagram, adapters, generator (12 schemes + 3 rings + hard negatives), our own edit tables, data-quality checks, time split, licences |
-| 06 | [Backend](06_backend.md) | Modules, pipeline, rules as data, REST API, jobs, config, error and uncertainty handling |
-| 07 | [Frontend pages](07_frontend_pages.md) | Routes mapped to PS/masterclass lines, the five-panel workspace, role × page access, components, state, accessibility |
-| 08 | [Auth, security, responsible AI](08_auth_security_responsible_ai.md) | Sessions, RBAC, demo users, masking, hash-chained audit, LLM limits, prompt injection, fail-safe matrix |
-| 09 | [Architecture](09_architecture.md) | Context, component, data-flow and feedback-loop diagrams, traceability matrix, repo layout, phased build plan, demo script |
-| 10 | [Code quality](10_code_quality.md) | CI gates, a test per rule and per scheme, coverage, conventions, pre-commit, `make demo`, PR workflow, ADRs |
-| — | [adr/](adr/) | ADR-001 to ADR-009 |
+| 01 | [Problem, users, journey](#01_problem_users_journey) | Users and pains, one-sentence problem, Acentra fit (public facts vs our assumptions), end-to-end journey including the uncertain path, a day of use |
+| 02 | [Idea, features, improvements](#02_idea_features_improvements) | Core idea, masterclass loop mapped to features, MVP/stretch/future features, 18 extra features, a typical-vs-ours table |
+| 03 | [Tech stack](#03_tech_stack) | Pinned versions (checked 8 Oct 2026) with a "why this, not X" for each choice |
+| 04 | [Models and research](#04_models_and_research) | Method per detector, hazard model, queue maths, grounded briefs, evaluation; verified citations |
+| 05 | [Data](#05_data) | ER diagram, adapters, generator (12 schemes + 3 rings + hard negatives), our own edit tables, data-quality checks, time split, licences |
+| 06 | [Backend](#06_backend) | Modules, pipeline, rules as data, REST API, jobs, config, error and uncertainty handling |
+| 07 | [Frontend pages](#07_frontend_pages) | Routes mapped to PS/masterclass lines, the five-panel workspace, role × page access, components, state, accessibility |
+| 08 | [Auth, security, responsible AI](#08_auth_security_responsible_ai) | Sessions, RBAC, demo users, masking, hash-chained audit, LLM limits, prompt injection, fail-safe matrix |
+| 09 | [Architecture](#09_architecture) | Context, component, data-flow and feedback-loop diagrams, traceability matrix, repo layout, phased build plan, demo script |
+| 10 | [Code quality](#10_code_quality) | CI gates, a test per rule and per scheme, coverage, conventions, pre-commit, `make demo`, PR workflow, ADRs |
+| — | [Decision records](#architecture-decision-records) | ADR-001 to ADR-009 |
 | — | [CLAIMSHIELD_NEXUS_PLAN.md](CLAIMSHIELD_NEXUS_PLAN.md) | Everything above in one file |
 
 ### Sources and labels
@@ -1402,7 +1402,7 @@ claimshield-nexus/
 11. **Analyst:** draft rule from the confirmed pattern → "test on last month's claims" → hits and sole-provider warnings.
 12. **Auditor:** audit log, chain verified badge; close on *"recommend only, a human decides"*.
 
-Testing and CI are specified in [10_code_quality.md](10_code_quality.md).
+Testing and CI are specified in [10_code_quality.md](#10_code_quality).
 
 ---
 
@@ -1494,19 +1494,21 @@ Jobs: `backend` (uv sync --frozen → ruff → mypy → pytest with Postgres ser
 
 | ADR | Decision |
 |---|---|
-| [ADR-001](adr/ADR-001-postgres-networkx-over-neo4j.md) | PostgreSQL + NetworkX instead of Neo4j |
-| [ADR-002](adr/ADR-002-rules-as-versioned-data.md) | Rules are versioned data linked to policy text; rule kinds are code |
-| [ADR-003](adr/ADR-003-discrete-time-hazard.md) | One discrete-time hazard model for 30/60/90 |
-| [ADR-004](adr/ADR-004-llm-writes-only-from-evidence.md) | LLM writes only from a validated evidence pack, template fallback |
-| [ADR-005](adr/ADR-005-knapsack-queue-harm-override.md) | Knapsack queue with a harm override |
-| [ADR-006](adr/ADR-006-no-gnn.md) | Graph features + classic ML, no GNN |
-| [ADR-007](adr/ADR-007-postgres-job-queue.md) | Procrastinate (Postgres) instead of Celery/Redis |
-| [ADR-008](adr/ADR-008-own-edit-tables-no-cpt.md) | Own PTP/MUE-format tables; no CPT |
-| [ADR-009](adr/ADR-009-jwt-with-server-side-refresh.md) | Short JWT in httpOnly cookie + server-side rotating refresh |
+| [ADR-001](#ADR-001) | PostgreSQL + NetworkX instead of Neo4j |
+| [ADR-002](#ADR-002) | Rules are versioned data linked to policy text; rule kinds are code |
+| [ADR-003](#ADR-003) | One discrete-time hazard model for 30/60/90 |
+| [ADR-004](#ADR-004) | LLM writes only from a validated evidence pack, template fallback |
+| [ADR-005](#ADR-005) | Knapsack queue with a harm override |
+| [ADR-006](#ADR-006) | Graph features + classic ML, no GNN |
+| [ADR-007](#ADR-007) | Procrastinate (Postgres) instead of Celery/Redis |
+| [ADR-008](#ADR-008) | Own PTP/MUE-format tables; no CPT |
+| [ADR-009](#ADR-009) | Short JWT in httpOnly cookie + server-side rotating refresh |
 
 ---
 
 ## Architecture decision records
+
+<a id="ADR-001"></a>
 
 ### ADR-001: PostgreSQL + NetworkX instead of Neo4j
 
@@ -1516,12 +1518,16 @@ Jobs: `backend` (uv sync --frozen → ruff → mypy → pytest with Postgres ser
 - **Consequences:** One database to run, back up and secure; graph sizes fit in memory; no Cypher. If graphs outgrow memory, revisit (igraph or a graph DB) behind the same `graph` service interface.
 - **Rejected:** Neo4j (second datastore, licence and ops cost); igraph+leidenalg (GPL native packages).
 
+<a id="ADR-002"></a>
+
 ### ADR-002: Rules are versioned data linked to policy text
 
 - **Status:** accepted · **Date:** 2026-10-08
 - **Context:** Analysts must add rules without code (as Acentra's RuleIT engine allows configurable edits), and every alert must cite the exact rule version and policy.
 - **Decision:** A small set of rule *kinds* is code (tested once); rule *entries* are data (`rule_version` rows seeded from YAML) with parameters, severity, effective dates, status and `policy_ref`. Lifecycle: draft → testing (what-if) → active (two-person approval) → retired.
 - **Consequences:** New rules need no deploy; alerts are reproducible; a new kind still needs code and tests.
+
+<a id="ADR-003"></a>
 
 ### ADR-003: One discrete-time hazard model for 30/60/90-day risk
 
@@ -1530,12 +1536,16 @@ Jobs: `backend` (uv sync --frozen → ruff → mypy → pytest with Postgres ser
 - **Decision:** One LightGBM classifier on provider × 30-day intervals for the interval hazard; F(60) = 1 − (1−h1)(1−h2), F(90) = 1 − (1−h1)(1−h2)(1−h3). Calibrated on a held-out origin; rolling-origin backtest; leakage tests gate registration.
 - **Consequences:** Monotonic risks by construction; censoring handled; slightly more data preparation.
 
+<a id="ADR-004"></a>
+
 ### ADR-004: The LLM writes only from a validated evidence pack
 
 - **Status:** accepted · **Date:** 2026-10-08
 - **Context:** Briefs may support referrals; LLMs confabulate.
 - **Decision:** The LLM receives a computed JSON evidence pack (no direct identifiers) and returns sentences with citation IDs. A validator checks IDs, numbers, banned words and the action allow-list; failures fall back to a deterministic template. No key → template. The LLM never labels, scores or acts.
 - **Consequences:** Briefs are less fluent in fallback mode but always correct; the product works offline.
+
+<a id="ADR-005"></a>
 
 ### ADR-005: Knapsack queue with a patient-harm override
 
@@ -1544,6 +1554,8 @@ Jobs: `backend` (uv sync --frozen → ruff → mypy → pytest with Postgres ser
 - **Decision:** EV = p(h) · recovery rate · flagged dollars + λ · harm; select by exact 0/1 knapsack DP over investigator half-hours. Harm level 4 bypasses the knapsack to the top; low evidence goes to needs-more-evidence; small exposure without fraud indicators goes to monitor/education.
 - **Consequences:** Rankings are explainable as a waterfall; needs calibrated p.
 
+<a id="ADR-006"></a>
+
 ### ADR-006: Graph features + classic ML, no GNN
 
 - **Status:** accepted · **Date:** 2026-10-08
@@ -1551,11 +1563,15 @@ Jobs: `backend` (uv sync --frozen → ruff → mypy → pytest with Postgres ser
 - **Decision:** Use shared-attribute links, referral concentration, Leiden communities and centrality as features and as citable graph facts.
 - **Consequences:** Explainable, fast, laptop-friendly; we may miss patterns a GNN could learn on much larger data.
 
+<a id="ADR-007"></a>
+
 ### ADR-007: Procrastinate (Postgres) for background jobs
 
 - **Status:** accepted · **Date:** 2026-10-08
 - **Decision:** Use Procrastinate on the existing Postgres for ingest, runs, training, briefs, wiki jobs and audit verification.
 - **Consequences:** No Redis/RabbitMQ; jobs are transactional with our data; throughput is ample for this scale. Rejected: Celery, RQ, arq, Dramatiq (extra broker), Kafka (out of scope).
+
+<a id="ADR-008"></a>
 
 ### ADR-008: Our own PTP/MUE-format tables; no CPT
 
@@ -1563,6 +1579,8 @@ Jobs: `backend` (uv sync --frozen → ruff → mypy → pytest with Postgres ser
 - **Context:** CMS's NCCI files sit behind an AMA CPT licence that forbids derivative works and transfer; the AMA says any CPT use needs a licence.
 - **Decision:** Ship edit and unit-cap tables in CMS's format with HCPCS Level II and synthetic codes only; cite CMS as the model. A pre-commit hook rejects a `CPT` code system.
 - **Consequences:** Clean licensing; physician-service codes are synthetic and must be explained in the demo.
+
+<a id="ADR-009"></a>
 
 ### ADR-009: Short JWT in an httpOnly cookie + server-side rotating refresh token
 
