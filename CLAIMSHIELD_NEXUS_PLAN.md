@@ -1494,21 +1494,21 @@ Jobs: `backend` (uv sync --frozen → ruff → mypy → pytest with Postgres ser
 
 | ADR | Decision |
 |---|---|
-| [ADR-001](#ADR-001) | PostgreSQL + NetworkX instead of Neo4j |
-| [ADR-002](#ADR-002) | Rules are versioned data linked to policy text; rule kinds are code |
-| [ADR-003](#ADR-003) | One discrete-time hazard model for 30/60/90 |
-| [ADR-004](#ADR-004) | LLM writes only from a validated evidence pack, template fallback |
-| [ADR-005](#ADR-005) | Knapsack queue with a harm override |
-| [ADR-006](#ADR-006) | Graph features + classic ML, no GNN |
-| [ADR-007](#ADR-007) | Procrastinate (Postgres) instead of Celery/Redis |
-| [ADR-008](#ADR-008) | Own PTP/MUE-format tables; no CPT |
-| [ADR-009](#ADR-009) | Short JWT in httpOnly cookie + server-side rotating refresh |
+| [ADR-001](#adr-001) | PostgreSQL + NetworkX instead of Neo4j |
+| [ADR-002](#adr-002) | Rules are versioned data linked to policy text; rule kinds are code |
+| [ADR-003](#adr-003) | One discrete-time hazard model for 30/60/90 |
+| [ADR-004](#adr-004) | LLM writes only from a validated evidence pack, template fallback |
+| [ADR-005](#adr-005) | Knapsack queue with a harm override |
+| [ADR-006](#adr-006) | Graph features + classic ML, no GNN |
+| [ADR-007](#adr-007) | Procrastinate (Postgres) instead of Celery/Redis |
+| [ADR-008](#adr-008) | Own PTP/MUE-format tables; no CPT |
+| [ADR-009](#adr-009) | Short JWT in httpOnly cookie + server-side rotating refresh |
 
 ---
 
 ## Architecture decision records
 
-<a id="ADR-001"></a>
+<a id="adr-001"></a>
 
 ### ADR-001: PostgreSQL + NetworkX instead of Neo4j
 
@@ -1518,7 +1518,7 @@ Jobs: `backend` (uv sync --frozen → ruff → mypy → pytest with Postgres ser
 - **Consequences:** One database to run, back up and secure; graph sizes fit in memory; no Cypher. If graphs outgrow memory, revisit (igraph or a graph DB) behind the same `graph` service interface.
 - **Rejected:** Neo4j (second datastore, licence and ops cost); igraph+leidenalg (GPL native packages).
 
-<a id="ADR-002"></a>
+<a id="adr-002"></a>
 
 ### ADR-002: Rules are versioned data linked to policy text
 
@@ -1527,7 +1527,7 @@ Jobs: `backend` (uv sync --frozen → ruff → mypy → pytest with Postgres ser
 - **Decision:** A small set of rule *kinds* is code (tested once); rule *entries* are data (`rule_version` rows seeded from YAML) with parameters, severity, effective dates, status and `policy_ref`. Lifecycle: draft → testing (what-if) → active (two-person approval) → retired.
 - **Consequences:** New rules need no deploy; alerts are reproducible; a new kind still needs code and tests.
 
-<a id="ADR-003"></a>
+<a id="adr-003"></a>
 
 ### ADR-003: One discrete-time hazard model for 30/60/90-day risk
 
@@ -1536,7 +1536,7 @@ Jobs: `backend` (uv sync --frozen → ruff → mypy → pytest with Postgres ser
 - **Decision:** One LightGBM classifier on provider × 30-day intervals for the interval hazard; F(60) = 1 − (1−h1)(1−h2), F(90) = 1 − (1−h1)(1−h2)(1−h3). Calibrated on a held-out origin; rolling-origin backtest; leakage tests gate registration.
 - **Consequences:** Monotonic risks by construction; censoring handled; slightly more data preparation.
 
-<a id="ADR-004"></a>
+<a id="adr-004"></a>
 
 ### ADR-004: The LLM writes only from a validated evidence pack
 
@@ -1545,7 +1545,7 @@ Jobs: `backend` (uv sync --frozen → ruff → mypy → pytest with Postgres ser
 - **Decision:** The LLM receives a computed JSON evidence pack (no direct identifiers) and returns sentences with citation IDs. A validator checks IDs, numbers, banned words and the action allow-list; failures fall back to a deterministic template. No key → template. The LLM never labels, scores or acts.
 - **Consequences:** Briefs are less fluent in fallback mode but always correct; the product works offline.
 
-<a id="ADR-005"></a>
+<a id="adr-005"></a>
 
 ### ADR-005: Knapsack queue with a patient-harm override
 
@@ -1554,7 +1554,7 @@ Jobs: `backend` (uv sync --frozen → ruff → mypy → pytest with Postgres ser
 - **Decision:** EV = p(h) · recovery rate · flagged dollars + λ · harm; select by exact 0/1 knapsack DP over investigator half-hours. Harm level 4 bypasses the knapsack to the top; low evidence goes to needs-more-evidence; small exposure without fraud indicators goes to monitor/education.
 - **Consequences:** Rankings are explainable as a waterfall; needs calibrated p.
 
-<a id="ADR-006"></a>
+<a id="adr-006"></a>
 
 ### ADR-006: Graph features + classic ML, no GNN
 
@@ -1563,7 +1563,7 @@ Jobs: `backend` (uv sync --frozen → ruff → mypy → pytest with Postgres ser
 - **Decision:** Use shared-attribute links, referral concentration, Leiden communities and centrality as features and as citable graph facts.
 - **Consequences:** Explainable, fast, laptop-friendly; we may miss patterns a GNN could learn on much larger data.
 
-<a id="ADR-007"></a>
+<a id="adr-007"></a>
 
 ### ADR-007: Procrastinate (Postgres) for background jobs
 
@@ -1571,7 +1571,7 @@ Jobs: `backend` (uv sync --frozen → ruff → mypy → pytest with Postgres ser
 - **Decision:** Use Procrastinate on the existing Postgres for ingest, runs, training, briefs, wiki jobs and audit verification.
 - **Consequences:** No Redis/RabbitMQ; jobs are transactional with our data; throughput is ample for this scale. Rejected: Celery, RQ, arq, Dramatiq (extra broker), Kafka (out of scope).
 
-<a id="ADR-008"></a>
+<a id="adr-008"></a>
 
 ### ADR-008: Our own PTP/MUE-format tables; no CPT
 
@@ -1580,7 +1580,7 @@ Jobs: `backend` (uv sync --frozen → ruff → mypy → pytest with Postgres ser
 - **Decision:** Ship edit and unit-cap tables in CMS's format with HCPCS Level II and synthetic codes only; cite CMS as the model. A pre-commit hook rejects a `CPT` code system.
 - **Consequences:** Clean licensing; physician-service codes are synthetic and must be explained in the demo.
 
-<a id="ADR-009"></a>
+<a id="adr-009"></a>
 
 ### ADR-009: Short JWT in an httpOnly cookie + server-side rotating refresh token
 
